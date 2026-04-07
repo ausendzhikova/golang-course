@@ -3,10 +3,10 @@ package main
 import "fmt"
 
 type User struct {
-	ID int
-	Name string
-	Email string
-	Age int
+	ID         int
+	Name       string
+	Email      string
+	Age        int
 	cardNumber string
 }
 
@@ -25,29 +25,28 @@ func main() {
 	// A destructor function is a function that performs cleanup tasks when an instance of a struct is no longer needed, such as releasing resources or closing connections.
 	// A factory function is a function that creates and returns instances of a struct based on certain parameters or conditions, allowing for more flexible and dynamic creation of struct instances.
 
-	// Structs are useful for modeling real-world entities or complex data structures. 
+	// Structs are useful for modeling real-world entities or complex data structures.
 	// They allow you to create custom types that can have their own methods, making it easier to organize and manage your code.
-
 
 	user := User{ID: 1, Name: "John Doe", Email: "john.doe@example.com", Age: 30, cardNumber: "1234-5678-9012-3456"}
 	println("Name:", user.Name)
-	println("age:", user.Age) 
+	println("age:", user.Age)
 	println("card number:", user.cardNumber) // unexported field, not accessible outside the package, it works here because we are in the same package, but it will not work if we try to access it from another package
 
 	// user.Name = "Jane Smith"
 	user.cardNumber = "9876-5432-1098-7654" // this will not work if we try to access it from another package, because cardNumber is an unexported field
 
 	println("updated card number:", user.cardNumber)
-	
-	u1:= User{ID: 1, Name: "John Doe", Email: "john.doe@example.com", Age: 30}
+
+	u1 := User{ID: 1, Name: "John Doe", Email: "john.doe@example.com", Age: 30}
 	fmt.Println(u1)
 
-	u2 := User {
+	u2 := User{
 		Name: "Jane Smith",
 	}
 	fmt.Println("partial struct literal:", u2)
 
-	u3 := new (User) // creates a pointer to a new User struct with zero values for all fields
+	u3 := new(User) // creates a pointer to a new User struct with zero values for all fields
 	fmt.Println("pointer to struct:", u3)
 	u3.Name = "Alice Johnson" // we can access the fields of the struct through the pointer using dot notation
 	fmt.Println("pointer to struct with name:", u3)
@@ -72,29 +71,28 @@ func main() {
 	user.Birthday() // this will modify the original user struct because Birthday is defined with a pointer receiver
 	fmt.Println("After Birthday:", user.Intro())
 
-
 }
 
 func NewUser(id int, name string, email string, age int) User {
 	return User{
-		ID: id,
-		Name: name,
+		ID:    id,
+		Name:  name,
 		Email: email,
-		Age: age,
+		Age:   age,
 	}
 }
 
 func CreateUser(name string, email string) User {
 	return User{
-		Name: name,
-		Email: email,
-		Age: 0, // default age
+		Name:       name,
+		Email:      email,
+		Age:        0,                     // default age
 		cardNumber: "0000-0000-0000-0000", // default card number
 	}
 }
 
 // method value receivers are a way to define methods on struct types in Go.
-// When you define a method with a value receiver, it means that the method operates on a copy of the struct value. 
+// When you define a method with a value receiver, it means that the method operates on a copy of the struct value.
 // This means that any changes made to the struct within the method will not affect the original struct outside of the method.
 // Value receivers are typically used when you want to work with a copy of the struct or when the struct is small and copying it is not expensive in terms of performance.
 func (u User) Intro() string {
@@ -102,7 +100,7 @@ func (u User) Intro() string {
 }
 
 func (u User) changeName(newName string) {
-	u.Name = newName // this will not change the original user struct because changeName is defined with a value receiver, it operates on a copy of the struct
+	u.Name = newName                                    // this will not change the original user struct because changeName is defined with a value receiver, it operates on a copy of the struct
 	fmt.Printf("Inside changeName, name: %s\n", u.Name) // this will print the new name, but it does not affect the original user struct in main
 }
 

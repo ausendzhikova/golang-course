@@ -2,9 +2,9 @@ package main
 
 import "fmt"
 
-func main(){
+func main() {
 	// slices are a powerful and flexible data type in Go, use to work with sequence of typed data
-	// common collection type 
+	// common collection type
 	// dynamic and can grow
 	// []type{...}
 	results := []string{"Aylin", "Ali", "John"}

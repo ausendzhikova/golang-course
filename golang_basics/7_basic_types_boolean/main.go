@@ -4,13 +4,13 @@ import (
 	"fmt"
 )
 
-func main(){
-	isLogged := true; //inferred as boolean type
-	isAdmin := true; 
-	hasSubscription := false;
+func main() {
+	isLogged := true //inferred as boolean type
+	isAdmin := true
+	hasSubscription := false
 
 	// AND &&
-	canOpenDashboard := isLogged && hasSubscription;
+	canOpenDashboard := isLogged && hasSubscription
 
 	// OR ||
 	canDeletePost := isAdmin || (isLogged && hasSubscription)

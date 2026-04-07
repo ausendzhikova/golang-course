@@ -5,7 +5,7 @@ import (
 	"strings"
 )
 
-func main(){
+func main() {
 	firstName := "Aylin"
 	lastName := "Usendzhikova"
 	fullName := firstName + " " + lastName
@@ -13,5 +13,5 @@ func main(){
 	fmt.Println(fullName)
 
 	fmt.Println(strings.ToUpper(fullName))
-	
+
 }

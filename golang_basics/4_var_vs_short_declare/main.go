@@ -4,9 +4,9 @@ import (
 	"fmt"
 )
 
-func main(){
-	var city string;
-	city = "London";
+func main() {
+	var city string
+	city = "London"
 
 	// we can skip type if value is asigned
 	var channel = "sangam"
@@ -17,7 +17,7 @@ func main(){
 	subscribers = subscribers + 1000
 
 	likes, comments := 100, 30
-	
+
 	fmt.Println(city, channel, subscribers, likes, comments)
-	
+
 }

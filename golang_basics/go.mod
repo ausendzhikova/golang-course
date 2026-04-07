@@ -1,3 +1,3 @@
-module example.com/go-basics
+module golang-basics
 
 go 1.26.1

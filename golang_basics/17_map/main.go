@@ -2,16 +2,16 @@ package main
 
 import "fmt"
 
-func main(){
+func main() {
 	// maps are a built-in data type in Go that allows you to store and retrieve values based on a unique key. They are similar to dictionaries in other programming languages. A map is an unordered collection of key-value pairs, where each key is unique and maps to a specific value.
 	// The syntax for declaring a map is as follows:
 	// var myMap map[keyType]valueType
 	// You can also use the make function to create a map:
 	// myMap := make(map[keyType]valueType)
-	ages := map[string]int {
+	ages := map[string]int{
 		"Aylin": 25,
-		"Ali": 30,
-		"John": 35,
+		"Ali":   30,
+		"John":  35,
 	}
 	fmt.Println(ages)
 	fmt.Println(ages["Aylin"])
@@ -41,16 +41,16 @@ func main(){
 	// However, specifying an initial capacity can help improve performance by reducing the number of memory allocations and resizing operations that occur as you add key-value pairs to the map.
 	// In general, if you have a good estimate of the number of key-value pairs you will be storing in the map, it's a good idea to specify the initial capacity to optimize performance. If you are unsure about the number of key-value pairs or if it can vary significantly, you can omit the capacity and let the map resize automatically as needed.
 
-	var scores map[string]int // declare a map variable without initializing it, nil map
+	var scores map[string]int        // declare a map variable without initializing it, nil map
 	fmt.Println(scores, scores["a"]) // Output: map[] 0
 
-	scores = make(map[string]int) // initialize the map using the make function
+	scores = make(map[string]int)    // initialize the map using the make function
 	fmt.Println(scores, scores["a"]) // Output: map[] 0
 
 	// maps are unordered, so the order of key-value pairs may not be the same as the order in which they were added to the map.
-	// When you print a map, the key-value pairs may appear in a different order each time you run the program. 
-	// This is because maps in Go are implemented as hash tables, and the order of key-value pairs is determined by the hash function used to store 
-	// and retrieve values from the map. Therefore, it's important to remember that maps do not maintain any specific order of key-value pairs, 
+	// When you print a map, the key-value pairs may appear in a different order each time you run the program.
+	// This is because maps in Go are implemented as hash tables, and the order of key-value pairs is determined by the hash function used to store
+	// and retrieve values from the map. Therefore, it's important to remember that maps do not maintain any specific order of key-value pairs,
 	// and you should not rely on the order when working with maps in Go.
 	scores["math"] = 90
 	scores["english"] = 85
@@ -76,11 +76,11 @@ func main(){
 
 	points := map[string]int{
 		"a": 10,
-		// valid value, but it can be confusing when checking for existence using the comma ok idiom, 
-		// as it will return false for both non-existent keys and keys with a value of 0. 
-		// To avoid this confusion, it's important to use the comma ok idiom to check for the existence of a key in the map, 
+		// valid value, but it can be confusing when checking for existence using the comma ok idiom,
+		// as it will return false for both non-existent keys and keys with a value of 0.
+		// To avoid this confusion, it's important to use the comma ok idiom to check for the existence of a key in the map,
 		// rather than relying solely on the value returned by the map access.
-		"b": 0, 
+		"b": 0,
 	}
 	fmt.Println("a", points["a"])
 	fmt.Println("b", points["b"])

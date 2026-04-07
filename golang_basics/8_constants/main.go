@@ -4,7 +4,7 @@ import (
 	"fmt"
 )
 
-func main(){
+func main() {
 	// constants variables holds values that does not change
 	const appName = "Go Basics"
 

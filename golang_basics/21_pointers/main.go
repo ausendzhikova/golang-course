@@ -2,9 +2,9 @@ package main
 
 import "fmt"
 
-func main(){
+func main() {
 	// pointers are a fundamental concept in programming that allow you to work with memory addresses directly.
-	// A pointer is a variable that holds the memory address of another variable. 
+	// A pointer is a variable that holds the memory address of another variable.
 	// In Go, you can declare a pointer using the * operator, and you can get the memory address of a variable using the & operator.
 
 	// Pointers are useful for several reasons:
@@ -30,7 +30,7 @@ func main(){
 
 	fmt.Println("\nUsing pointer to modify score:")
 	fmt.Println("Before adding score with pointer:", score)
-	addScoreWithPointer(&score) // pass the memory address of score to the function
+	addScoreWithPointer(&score)                            // pass the memory address of score to the function
 	fmt.Println("After adding score with pointer:", score) // score will be modified to 20, because addScoreWithPointer modifies the original variable through the pointer
 }
 
@@ -40,6 +40,6 @@ func addScore(score int) {
 }
 
 func addScoreWithPointer(score *int) {
-	*score += 10 // dereference the pointer to modify the original variable
+	*score += 10                                              // dereference the pointer to modify the original variable
 	fmt.Println("Inside addScoreWithPointer, score:", *score) // this will print the modified score value
 }
